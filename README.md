@@ -1,7 +1,5 @@
 # Library Management System
 
-A simple Spring Boot project for managing a library (users, items, borrows).
-
 ## Running the app
 Run `LibraryApplication` — the app will start on http://localhost:8080
 
