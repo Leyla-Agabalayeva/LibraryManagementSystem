@@ -11,29 +11,30 @@ import java.util.Optional;
 
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/borrows")
 public class BorrowController {
     private final BorrowService borrowService;
 
-    @PostMapping("/borrows")
+    @PostMapping()
     public Borrow createBorrow(@RequestBody Borrow borrow) {
         return borrowService.create(borrow);
     }
 
-    @GetMapping("/borrows")
+    @GetMapping()
     public List<Borrow> getAllBorrows() {
         return borrowService.getAllBorrow();
     }
 
-    @GetMapping("/borrows/{id}")
+    @GetMapping("/{id}")
     public Optional<Borrow> getBorrowById(@PathVariable Long id) {
         return borrowService.getById(id);
     }
 
-    @DeleteMapping("/borrows/{id}")
+    @DeleteMapping("/{id}")
     public void deleteBorrow(@PathVariable Long id) {
         borrowService.deleteById(id);
     }
-    @PutMapping("/borrows/{id}")
+    @PutMapping("/{id}")
     public Borrow updateBorrow(@PathVariable Long id, @RequestBody Borrow borrow) {
         return borrowService.update(id, borrow);
     }

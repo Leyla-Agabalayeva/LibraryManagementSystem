@@ -9,33 +9,33 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
-
+@RequestMapping("/items")
 @RestController
 @RequiredArgsConstructor
 public class LibraryItemController {
     private final LibraryItemService libraryItemService;
 
-    @PostMapping("/items")
+    @PostMapping()
     public LibraryItem createItem(@RequestBody LibraryItem item) {
         return libraryItemService.create(item);
     }
 
-    @GetMapping("/items")
+    @GetMapping()
     public List<LibraryItem> getAllItems(@RequestParam Role role) {
         return libraryItemService.getAllItems(role);
     }
 
-    @GetMapping("/items/{id}")
+    @GetMapping("/{id}")
     public Optional<LibraryItem> getItemById(@PathVariable Long id, @RequestParam Role role) {
         return libraryItemService.getItemById(id, role);
     }
 
-    @DeleteMapping("/items/{id}")
+    @DeleteMapping("/{id}")
     public void deleteItem(@PathVariable Long id) {
         libraryItemService.deleteItem(id);
     }
 
-    @PutMapping("/items/{id}")
+    @PutMapping("/{id}")
     public LibraryItem updateItem(@PathVariable Long id, @RequestBody LibraryItem item) {
         return libraryItemService.update(id, item);
     }
