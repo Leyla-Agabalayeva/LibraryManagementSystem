@@ -2,62 +2,50 @@ package com.example.repository;
 
 import com.example.entities.Borrow;
 import com.example.entities.LibraryItem;
-import com.example.entities.User;
 import com.example.repository.interfaces.BorrowInterface;
-import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Repository
 public class BorrowRepository implements BorrowInterface {
-    private List<Borrow> borrowing = new ArrayList<>();
+    private Map<Long, Borrow> borrowing = new HashMap<>();
     private Long nextId = 1L;
 
     @Override
     public Borrow save(Borrow borrow) {
         borrow.setId(nextId);
-        borrowing.add(borrow);
+        borrowing.put(borrow.getId(), borrow);
         nextId++;
         return borrow;
     }
 
     @Override
     public Optional<Borrow> findById(Long id) {
-        for (Borrow borrow : borrowing) {
-            if (borrow.getId().equals(id)) {
-                return Optional.of(borrow);
-            }
-        }
-        return Optional.empty();
+        return Optional.ofNullable(borrowing.get(id));
     }
-
 
     @Override
     public List<Borrow> findAll() {
-        return borrowing;
+        return new ArrayList<>(borrowing.values());
     }
 
     @Override
     public void deleteById(Long id) {
-        borrowing.removeIf(borrow -> borrow.getId().equals(id));
+        borrowing.remove(id);
     }
 
     @Override
     public Borrow update(Long id, Borrow borrow) {
-        for (Borrow b : borrowing) {
-            if (b.getId().equals(id)) {
-                b.setBorrowDate(borrow.getBorrowDate());
-                b.setReturnDate(borrow.getReturnDate());
-                b.setReturned(borrow.isReturned());
-                b.setItem(borrow.getItem());
-                b.setUser(borrow.getUser());
-                return b;
-            }
-        }
-        throw new RuntimeException("Borrow not found");
+        Borrow b = borrowing.get(id);
+        if (b == null) throw new RuntimeException("Borrow not found");
+
+        b.setBorrowDate(borrow.getBorrowDate());
+        b.setReturnDate(borrow.getReturnDate());
+        b.setReturned(borrow.isReturned());
+        b.setItem(borrow.getItem());
+        b.setUser(borrow.getUser());
+
+        return b;
     }
 }
