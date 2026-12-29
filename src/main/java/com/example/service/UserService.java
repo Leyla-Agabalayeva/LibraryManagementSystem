@@ -1,5 +1,6 @@
-package com.example.    service;
+package com.example.service;
 
+import com.example.entities.Borrow;
 import com.example.entities.User;
 import com.example.repository.interfaces.UserInterface;
 import lombok.RequiredArgsConstructor;
@@ -11,21 +12,25 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class UserService {
-private final UserInterface userRepository;
-    public User create(User user)
-    {
+    private final UserInterface userRepository;
+
+    public User create(User user) {
         return userRepository.save(user);
     }
-    public List<User> getAllUsers()
-    {
+
+    public List<User> getAllUsers() {
         return userRepository.findAll();
     }
-    public Optional<User> getUserById(Long id)
-    {
+
+    public Optional<User> getUserById(Long id) {
         return userRepository.findById(id);
     }
-    public void deleteUser(Long id)
-    {
+
+    public void deleteUser(Long id) {
         userRepository.deleteById(id);
+    }
+
+    public User update(Long id, User user) {
+        return userRepository.update(id, user);
     }
 }

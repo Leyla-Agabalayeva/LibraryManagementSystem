@@ -7,7 +7,12 @@ import java.util.Optional;
 
 public interface UserInterface {
     User save(User user);
-    Optional<User> findById (Long id);
+
+    Optional<User> findById(Long id);
+
     List<User> findAll();
+
     void deleteById(Long id);
+
+    User update(Long id, User user);
 }

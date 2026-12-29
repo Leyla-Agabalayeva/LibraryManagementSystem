@@ -20,7 +20,8 @@ public class BorrowService {
     private final BorrowInterface borrowRepository;
     private final UserInterface userRepository;
     private final LibraryItemInterface libraryItemRepository;
-    public Borrow create(Borrow borrow){
+
+    public Borrow create(Borrow borrow) {
         Long itemId = borrow.getItem().getId();
         Long userId = borrow.getUser().getId();
 
@@ -40,14 +41,17 @@ public class BorrowService {
         borrow.setUser(user);
         return borrowRepository.save(borrow);
     }
-    public List<Borrow> getAllBorrow(){
+
+    public List<Borrow> getAllBorrow() {
         return borrowRepository.findAll();
     }
-    public Optional<Borrow> getById(Long id){
+
+    public Optional<Borrow> getById(Long id) {
 
         return borrowRepository.findById(id);
     }
-    public void deleteById(Long id){
+
+    public void deleteById(Long id) {
         Borrow borrow = borrowRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Borrow not found"));
         LibraryItem item = borrow.getItem();
@@ -55,9 +59,9 @@ public class BorrowService {
         libraryItemRepository.save(item);
         borrowRepository.deleteById(id);
     }
-
-
-
+    public  Borrow update(Long id,Borrow borrow){
+        return borrowRepository.update(id, borrow);
+    }
 
 
 }

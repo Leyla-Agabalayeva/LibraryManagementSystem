@@ -12,21 +12,29 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
+
     @PostMapping("/users")
-    public User createUser(@RequestBody User user){
+    public User createUser(@RequestBody User user) {
         return userService.create(user);
     }
+
     @GetMapping("/users")
-    public List<User> getAllUsers(){
+    public List<User> getAllUsers() {
         return userService.getAllUsers();
     }
+
     @GetMapping("/users/{id}")
-    public Optional<User> getUserById(@PathVariable Long id){
+    public Optional<User> getUserById(@PathVariable Long id) {
         return userService.getUserById(id);
     }
+
     @DeleteMapping("/users/{id}")
-    public void deleteUser(@PathVariable Long id){
+    public void deleteUser(@PathVariable Long id) {
         userService.deleteUser(id);
+    }
+    @PutMapping("/users/{id}")
+    public User updateUser(@PathVariable Long id,@RequestBody User user){
+        return userService.update(id,user);
     }
 
 

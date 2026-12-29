@@ -1,6 +1,6 @@
 package com.example.enums;
 
-public enum     AccessLevel {
+public enum AccessLevel {
     PUBLIC,
     CONFIDENTIAL,
     STAFF

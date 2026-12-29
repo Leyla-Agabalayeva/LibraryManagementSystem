@@ -19,6 +19,7 @@ public class LibraryItemService {
     public LibraryItem create(LibraryItem libraryItem) {
         return libraryItemRepository.save(libraryItem);
     }
+
     public List<LibraryItem> getAllItems(Role role) {
         List<LibraryItem> allItems = libraryItemRepository.findAll();
         List<LibraryItem> allowedItems = new ArrayList<>();
@@ -39,14 +40,26 @@ public class LibraryItemService {
         }
         return Optional.empty();
     }
-    public void deleteItem(Long id){
+
+    public void deleteItem(Long id) {
         libraryItemRepository.deleteById(id);
     }
+
     public boolean hasAccess(Role role, AccessLevel accessLevel) {
-        if (accessLevel == AccessLevel.PUBLIC) { return true; }
-        if (role == Role.DIRECTOR) { return true; }
-        if (role == Role.LIBRARIAN && accessLevel == AccessLevel.STAFF) { return true; }
+        if (accessLevel == AccessLevel.PUBLIC) {
+            return true;
+        }
+        if (role == Role.DIRECTOR) {
+            return true;
+        }
+        if (role == Role.LIBRARIAN && accessLevel == AccessLevel.STAFF) {
+            return true;
+        }
         return false;
+    }
+
+    public LibraryItem update(Long id, LibraryItem libraryItem) {
+        return libraryItemRepository.update(id, libraryItem);
     }
 }
 
