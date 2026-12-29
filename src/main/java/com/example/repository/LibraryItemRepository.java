@@ -1,44 +1,14 @@
 package com.example.repository;
 
 import com.example.entities.LibraryItem;
-import com.example.entities.User;
-import com.example.repository.interfaces.LibraryItemInterface;
 import org.springframework.stereotype.Repository;
 
-import java.util.*;
-
 @Repository
-public class LibraryItemRepository implements LibraryItemInterface {
-    private Map<Long,LibraryItem> items = new HashMap<>();
-    private Long nextId = 1L;
-
-    @Override
-    public LibraryItem save(LibraryItem item) {
-        item.setId(nextId);
-        items.put(item.getId(),item);
-        nextId++;
-        return item;
-    }
-
-    @Override
-    public Optional<LibraryItem> findById(Long id) {
-
-        return Optional.ofNullable(items.get(id));
-    }
-
-    @Override
-    public List<LibraryItem> findAll() {
-        return new ArrayList<>( items.values());
-    }
-
-    @Override
-    public void deleteById(Long id) {
-        items.remove(id);
-    }
+public class LibraryItemRepository extends GenericRepository<LibraryItem> implements GenericInterface<LibraryItem> {
 
     @Override
     public LibraryItem update(Long id, LibraryItem item) {
-        LibraryItem i = items.get(id);
+        LibraryItem i = storage.get(id);
         if (i == null) throw new RuntimeException("Item not found");
 
         i.setTitle(item.getTitle());
@@ -49,6 +19,4 @@ public class LibraryItemRepository implements LibraryItemInterface {
 
         return i;
     }
-
 }
-

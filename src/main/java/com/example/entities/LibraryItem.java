@@ -3,6 +3,7 @@ package com.example.entities;
 import com.example.enums.AccessLevel;
 import com.example.enums.Category;
 import com.example.enums.ItemStatus;
+import com.example.repository.Identifiable;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import lombok.AllArgsConstructor;
@@ -17,7 +18,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public abstract class LibraryItem {
+public abstract class LibraryItem implements Identifiable {
     private Long id;
     private String title;
     private Category category;

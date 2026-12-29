@@ -3,7 +3,7 @@ package com.example.service;
 import com.example.entities.LibraryItem;
 import com.example.enums.AccessLevel;
 import com.example.enums.Role;
-import com.example.repository.interfaces.LibraryItemInterface;
+import com.example.repository.GenericInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,7 +14,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 @Service
 public class LibraryItemService {
-    private final LibraryItemInterface libraryItemRepository;
+    private final GenericInterface<LibraryItem> libraryItemRepository;
 
     public LibraryItem create(LibraryItem libraryItem) {
         return libraryItemRepository.save(libraryItem);

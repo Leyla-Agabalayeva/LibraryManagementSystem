@@ -2,7 +2,7 @@ package com.example.service;
 
 import com.example.entities.Borrow;
 import com.example.entities.User;
-import com.example.repository.interfaces.UserInterface;
+import com.example.repository.GenericInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +12,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class UserService {
-    private final UserInterface userRepository;
+    private final GenericInterface<User> userRepository;
 
     public User create(User user) {
         return userRepository.save(user);

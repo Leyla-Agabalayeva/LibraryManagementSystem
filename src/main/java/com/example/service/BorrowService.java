@@ -4,9 +4,7 @@ import com.example.entities.Borrow;
 import com.example.entities.LibraryItem;
 import com.example.entities.User;
 import com.example.enums.ItemStatus;
-import com.example.repository.interfaces.BorrowInterface;
-import com.example.repository.interfaces.LibraryItemInterface;
-import com.example.repository.interfaces.UserInterface;
+import com.example.repository.GenericInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,9 +15,9 @@ import java.util.Optional;
 @RequiredArgsConstructor
 
 public class BorrowService {
-    private final BorrowInterface borrowRepository;
-    private final UserInterface userRepository;
-    private final LibraryItemInterface libraryItemRepository;
+    private final GenericInterface<Borrow> borrowRepository;
+    private final GenericInterface<User> userRepository;
+    private final GenericInterface<LibraryItem> libraryItemRepository;
 
     public Borrow create(Borrow borrow) {
         Long itemId = borrow.getItem().getId();
